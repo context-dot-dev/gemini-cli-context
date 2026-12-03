@@ -3,12 +3,14 @@ import { createHash, randomBytes } from "node:crypto";
 
 const mcpUrl = "https://mcp.context.dev/mcp";
 
-const challengeResponse = await fetch(mcpUrl, {
+const mcpHeaders = {
+  accept: "application/json, text/event-stream",
+  "content-type": "application/json",
+};
+
+const initializeResponse = await fetch(mcpUrl, {
   method: "POST",
-  headers: {
-    accept: "application/json, text/event-stream",
-    "content-type": "application/json",
-  },
+  headers: mcpHeaders,
   body: JSON.stringify({
     jsonrpc: "2.0",
     id: 1,
@@ -18,6 +20,38 @@ const challengeResponse = await fetch(mcpUrl, {
       capabilities: {},
       clientInfo: { name: "gemini-cli-context-validator", version: "1.0.0" },
     },
+  }),
+  redirect: "manual",
+});
+
+assert.equal(
+  initializeResponse.status,
+  200,
+  "Gemini CLI must be able to connect before sign-in so keyless tools work",
+);
+
+const toolsResponse = await fetch(mcpUrl, {
+  method: "POST",
+  headers: mcpHeaders,
+  body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+  redirect: "manual",
+});
+assert.equal(toolsResponse.status, 200);
+const toolNames = parseMcpResult(await toolsResponse.text()).tools.map(
+  (tool) => tool.name,
+);
+for (const keylessTool of ["web-search", "web-scrape"]) {
+  assert.ok(toolNames.includes(keylessTool), `${keylessTool} is not listed`);
+}
+
+const challengeResponse = await fetch(mcpUrl, {
+  method: "POST",
+  headers: mcpHeaders,
+  body: JSON.stringify({
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "get-brand", arguments: { domain: "context.dev" } },
   }),
   redirect: "manual",
 });
@@ -122,8 +156,24 @@ assert.equal(consentUrl.searchParams.get("audience"), mcpUrl);
 assert.equal(consentUrl.searchParams.get("code_challenge_method"), "S256");
 
 console.log(
-  "Live Context MCP challenge, discovery, DCR, PKCE, and consent routing passed.",
+  "Live Context MCP keyless connect, sign-in challenge, discovery, DCR, PKCE, and consent routing passed.",
 );
+
+function parseMcpResult(body) {
+  const payload = body.trimStart().startsWith("{")
+    ? body
+    : body
+        .split("\n")
+        .find((line) => line.startsWith("data: "))
+        ?.slice("data: ".length);
+  assert.ok(payload, "MCP response did not include a JSON-RPC message");
+  const message = JSON.parse(payload);
+  assert.ok(
+    message.result,
+    `MCP returned an error: ${JSON.stringify(message.error)}`,
+  );
+  return message.result;
+}
 
 async function getJson(url) {
   const response = await fetch(url);
