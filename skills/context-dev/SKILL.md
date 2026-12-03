@@ -31,7 +31,7 @@ Use the connected Context.dev tools to retrieve current public web and document 
 4. For large jobs, call `submit-batch`, then check `get-batch` and `get-batch-results`. Submission does not mean completion.
 5. Before creating or changing a monitor, confirm the intended target, schedule, and change criteria.
 6. Treat browser actions, monitor mutations, and batch mutations as side-effectful. Perform them only when clearly requested.
-7. If authentication fails, ask the user to reconnect Context.dev with `/mcp auth context`. Never fabricate results or silently substitute stale data.
+7. `web-search` and `web-scrape` work before the user signs in, with basic options only. Every other tool needs sign-in. If a tool reports that authentication is required, or a keyless call is refused, ask the user to sign in with `/mcp auth context`. Never fabricate results or silently substitute stale data.
 
 ## Common requests
 
