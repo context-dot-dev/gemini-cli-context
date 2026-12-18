@@ -48,7 +48,7 @@ test("routes through the standard v2 tools and explains recovery", () => {
   }
   assert.ok(skill.includes("/mcp auth context"));
   assert.ok(skill.includes("MCP_UPGRADE_REQUIRED"));
-  assert.ok(skill.includes("approval_token"));
+  assert.ok(skill.includes("preview_id"));
   assert.ok(skill.includes("For drafts, respond in chat"));
   assert.doesNotMatch(
     skill,
