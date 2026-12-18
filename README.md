@@ -60,8 +60,9 @@ The extension connects to `https://mcp.context.dev/mcp` with OAuth discovery and
 | `map` | List URLs on a known domain. |
 | `answer` | Get a researched answer with citations and optional source limits. |
 | `usage` | Check the signed-in account's balance or history for free. |
+| `feedback` | Send a report to Context only after you approve its contents and reference. |
 
-Signed-in calls can use account credits. For site crawls, brand data, jobs, request logs and webhook history, see the [optional full profile](https://docs.context.dev/install-mcp#authentication-and-usage). This extension keeps the standard catalog. Job changes on the full profile require write access and explicit approval.
+Signed-in calls can use account credits. For site crawls, brand data, jobs, request logs and webhook history, see the [optional full profile](https://docs.context.dev/install-mcp#authentication-and-usage). The standard sign-in requests `api.read api.feedback`. An existing read-only grant keeps the six research and account tools. Job changes on the full profile require write access and explicit approval.
 
 ## Upgrading
 

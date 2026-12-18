@@ -72,7 +72,11 @@ assert.equal(resourceMetadata.resource, mcpUrl);
 assert.deepEqual(resourceMetadata.authorization_servers, [
   "https://mcp.context.dev",
 ]);
-assert.ok(resourceMetadata.scopes_supported.includes("api.read"));
+const expectedScope = "api.read api.feedback";
+assert.ok(challenge.includes(`scope="${expectedScope}"`));
+for (const scope of expectedScope.split(" ")) {
+  assert.ok(resourceMetadata.scopes_supported.includes(scope));
+}
 
 const authorizationServerUrl = resourceMetadata.authorization_servers[0];
 const authorizationMetadata = await getJson(
@@ -136,7 +140,7 @@ authorizationUrl.search = new URLSearchParams({
   response_type: "code",
   code_challenge: challengeValue,
   code_challenge_method: "S256",
-  scope: "api.read",
+  scope: expectedScope,
   state: randomBytes(24).toString("base64url"),
 }).toString();
 
@@ -156,7 +160,7 @@ assert.equal(
   `${authorizationServerUrl}/oauth/callback`,
 );
 assert.equal(consentUrl.searchParams.get("audience"), mcpUrl);
-assert.equal(consentUrl.searchParams.get("scope"), "api.read");
+assert.equal(consentUrl.searchParams.get("scope"), expectedScope);
 assert.equal(consentUrl.searchParams.get("code_challenge_method"), "S256");
 
 console.log(
