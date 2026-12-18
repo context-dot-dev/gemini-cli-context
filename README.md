@@ -56,10 +56,12 @@ The extension connects to `https://mcp.context.dev/mcp` with OAuth discovery and
 | --- | --- |
 | `search` | Find web sources. Sign in to use the news, scholar, people or companies index. |
 | `scrape` | Read public URLs. Sign in to request a screenshot, highlights, images or JSON extraction. |
-| `enrich` | Look up one supplied work email on request after sign-in. |
+| `enrich` | Match one person by work email, public profile URL or name with identifying details. |
+| `map` | List URLs on a known domain. |
+| `answer` | Get a researched answer with citations and optional source limits. |
 | `usage` | Check the signed-in account's balance or history for free. |
 
-Signed-in calls can use account credits. For site crawls, brand data, batches and monitors, see the [optional full profile](https://docs.context.dev/install-mcp#authentication-and-usage). This extension keeps the standard catalog. Job changes on the full profile require write access and explicit approval.
+Signed-in calls can use account credits. For site crawls, brand data, jobs, request logs and webhook history, see the [optional full profile](https://docs.context.dev/install-mcp#authentication-and-usage). This extension keeps the standard catalog. Job changes on the full profile require write access and explicit approval.
 
 ## Upgrading
 

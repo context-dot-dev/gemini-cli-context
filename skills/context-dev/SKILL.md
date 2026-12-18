@@ -19,11 +19,13 @@ Use the tools listed on the `context` server. Cite original URLs, distinguish ev
 - Use `search` with `index` set to `news`, `scholar`, `people` or `companies`. Omit it for web results. For example, use `{"query":"battery recycling","index":"news","since":"7d"}`. Use `since` or `until` with web, news or papers. For non-web results, copy `next_cursor` into `cursor` with the same search.
 - Pass `schema` to `scrape` to extract JSON. For example, use `{"url":"https://example.org/","schema":{"type":"object","properties":{"heading":{"type":"string"}}}}`. Check missing values against the source. JSON costs extra.
 - Use `"formats":["markdown","screenshot"]` to read text and inspect one page in the same call.
-- Use `enrich` only for one supplied work email when requested. Never guess an address. Report a missing match honestly.
+- Use `enrich` for one person on request. Pass the supplied work email, a list of `social_urls` or a first and last name plus company, location or education. Never guess an address.
+- Use `map` with `domain` for links within one known site. An optional `query` ranks links by topic and costs extra.
+- Use `answer` with `task` for a sourced synthesis on request. Pass `sources` or `exclude_sources` for site restrictions. The default fast mode costs 10 credits. Cite the sources returned.
 - Use `usage` with `{}` for balance and refill details or `{"since":"7d","by":"endpoint"}` for history. Checking usage is free.
 
 ## Recovery
 
 Use `/mcp auth context` in Gemini CLI to sign in, then refresh the tools. Never put credentials in chat. On `MCP_UPGRADE_REQUIRED`, stop the old call, update the extension, reconnect and start a new session. Update [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection).
 
-On `USAGE_EXCEEDED`, report the known balance and wait for sufficient credits. On rate limits, respect the retry delay. Retain a request ID for support. This connection uses the standard read-only catalog. If the user needs batch jobs or scheduled monitoring, the optional [full MCP profile](https://docs.context.dev/install-mcp#batches-and-monitors) supports them. Only change jobs with explicit approval.
+On `USAGE_EXCEEDED`, report the known balance and wait for sufficient credits. On rate limits, respect the retry delay. Retain a request ID for support. This connection uses the standard read-only catalog. The optional [full MCP profile](https://docs.context.dev/install-mcp#authentication-and-usage) adds job inspection, request logs and webhook history. On a user-enabled write connection, obtain approval before every change or feedback report. Never change permissions for the user.

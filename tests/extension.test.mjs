@@ -40,7 +40,7 @@ test("does not embed credentials or bypass Gemini confirmations", () => {
 
 test("routes through the standard v2 tools and explains recovery", () => {
   assert.match(skill, /^---\nname: context-dev\ndescription: .+\n---\n/);
-  for (const name of ["search", "scrape", "enrich", "usage"]) {
+  for (const name of ["search", "scrape", "enrich", "usage", "map", "answer"]) {
     assert.ok(skill.includes(`\`${name}\``), `Missing ${name} instructions`);
   }
   for (const index of ["news", "scholar", "people", "companies"]) {
@@ -50,6 +50,6 @@ test("routes through the standard v2 tools and explains recovery", () => {
   assert.ok(skill.includes("MCP_UPGRADE_REQUIRED"));
   assert.doesNotMatch(
     skill,
-    /`(?:web-[\w-]+|get-news-search|parse-document|get-brand|submit-batch|create-monitor|get-usage|submit-feedback|brand|map|crawl|answer)`/,
+    /`(?:web-[\w-]+|get-news-search|parse-document|get-brand|submit-batch|create-monitor|get-usage|submit-feedback|brand|crawl|feedback|logs|webhooks|interact|retry_webhook)`/,
   );
 });
