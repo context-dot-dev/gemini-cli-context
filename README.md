@@ -1,6 +1,6 @@
 # Context.dev for Gemini CLI
 
-The official [Context.dev](https://context.dev) extension for [Gemini CLI](https://github.com/google-gemini/gemini-cli). Search for live sources, read pages and extract structured data with four read-only tools.
+The official [Context.dev](https://context.dev) extension for [Gemini CLI](https://github.com/google-gemini/gemini-cli). Search the web and read pages without signing in. Sign in to map a site, get cited answers, enrich a professional profile and check usage.
 
 ## Install
 
