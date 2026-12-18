@@ -59,7 +59,7 @@ The extension connects to `https://mcp.context.dev/mcp` with OAuth discovery and
 | `enrich` | Look up one supplied work email on request after sign-in. |
 | `usage` | Check the signed-in account's balance or history for free. |
 
-Signed-in calls can use account credits. For site crawls and brand data, the [MCP setup guide](https://docs.context.dev/install-mcp#authentication-and-usage) explains the optional extended profile.
+Signed-in calls can use account credits. For site crawls, brand data, batches and monitors, see the [optional full profile](https://docs.context.dev/install-mcp#authentication-and-usage). This extension keeps the standard catalog. Job changes on the full profile require write access and explicit approval.
 
 ## Upgrading
 

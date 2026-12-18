@@ -26,4 +26,4 @@ Use the tools listed on the `context` server. Cite original URLs, distinguish ev
 
 Use `/mcp auth context` in Gemini CLI to sign in, then refresh the tools. Never put credentials in chat. On `MCP_UPGRADE_REQUIRED`, stop the old call, update the extension, reconnect and start a new session. Update [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection).
 
-On `USAGE_EXCEEDED`, report the known balance and wait for sufficient credits. On rate limits, respect the retry delay. Retain a request ID for support. Use the dashboard or API for scheduled monitors and batch jobs.
+On `USAGE_EXCEEDED`, report the known balance and wait for sufficient credits. On rate limits, respect the retry delay. Retain a request ID for support. This connection uses the standard read-only catalog. If the user needs batch jobs or scheduled monitoring, the optional [full MCP profile](https://docs.context.dev/install-mcp#batches-and-monitors) supports them. Only change jobs with explicit approval.
