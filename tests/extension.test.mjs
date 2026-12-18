@@ -23,7 +23,7 @@ test("declares a portable Context.dev remote MCP server", () => {
     context: {
       url: "https://mcp.context.dev/mcp",
       type: "http",
-      description: "Live web and document context from Context.dev",
+      description: "Live web search, page reads and research with Context.dev",
       authProviderType: "dynamic_discovery",
     },
   });
@@ -38,20 +38,18 @@ test("does not embed credentials or bypass Gemini confirmations", () => {
   assert.equal("httpUrl" in manifest.mcpServers.context, false);
 });
 
-test("ships focused routing for every released Context capability", () => {
+test("routes through the standard v2 tools and explains recovery", () => {
   assert.match(skill, /^---\nname: context-dev\ndescription: .+\n---\n/);
-  for (const capability of [
-    "get-news-search",
-    "web-search",
-    "web-scrape-markdown",
-    "web-crawl",
-    "web-extract",
-    "parse-document",
-    "get-brand",
-    "web-screenshot",
-    "submit-batch",
-  ]) {
-    assert.match(skill, new RegExp(`\\b${capability}\\b`));
+  for (const name of ["search", "scrape", "enrich", "usage"]) {
+    assert.ok(skill.includes(`\`${name}\``), `Missing ${name} instructions`);
   }
-  assert.doesNotMatch(skill, /`(?:web-)?answers?`|\/v1\/web\/answers/i);
+  for (const index of ["news", "scholar", "people", "companies"]) {
+    assert.ok(skill.includes(`\`${index}\``), `Missing ${index} index`);
+  }
+  assert.ok(skill.includes("/mcp auth context"));
+  assert.ok(skill.includes("MCP_UPGRADE_REQUIRED"));
+  assert.doesNotMatch(
+    skill,
+    /`(?:web-[\w-]+|get-news-search|parse-document|get-brand|submit-batch|create-monitor|get-usage|submit-feedback|brand|map|crawl|answer)`/,
+  );
 });

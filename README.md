@@ -1,6 +1,6 @@
 # Context.dev for Gemini CLI
 
-The official [Context.dev](https://context.dev) extension for [Gemini CLI](https://github.com/google-gemini/gemini-cli). Give Gemini live web and document context through search, company news, scraping, crawling, structured extraction, document parsing, brand intelligence, screenshots, website monitoring, and large batch jobs.
+The official [Context.dev](https://context.dev) extension for [Gemini CLI](https://github.com/google-gemini/gemini-cli). Search for live sources, read pages and extract structured data with four read-only tools.
 
 ## Install
 
@@ -8,19 +8,17 @@ The official [Context.dev](https://context.dev) extension for [Gemini CLI](https
 gemini extensions install https://github.com/context-dot-dev/gemini-cli-context --auto-update --consent
 ```
 
-Start a new Gemini CLI session after installation. The `web-search` and `web-scrape` tools work right away, before you sign in. Every other Context.dev tool needs you to sign in with your Context.dev account. When a tool asks for it, run this inside Gemini CLI to sign in through your browser:
+Start a new Gemini CLI session. Direct connections can use `search` and `scrape` before sign-in. To sign in through your browser, run this inside Gemini CLI.
 
 ```text
 /mcp auth context
 ```
 
-No API key needs to be copied into Gemini CLI.
+Refresh the tool list or restart Gemini CLI afterward. You do not need to paste an API key.
 
 ## Try it without signing in
 
-Before sign-in, `web-search` and `web-scrape` run keyless: no account, signup, or key. Keyless calls cover the basic options. Search returns result URLs, titles, and descriptions, and scrape returns a page's Markdown or HTML. Markdown content in search results, highlights, screenshots, structured extraction, browser actions, and every other tool need sign-in. Keyless calls are rate limited and never billed, and the limits can change. If one is refused, the error says why, and signing in with `/mcp auth context` removes the keyless limits.
-
-For production use, anything beyond basic search and scrape, or higher volume, [create a free account](https://www.context.dev/signup) and sign in.
+Ask Gemini to read `https://www.sqlite.org/limits.html` and cite the section about the host parameter limit. Keyless web searches and Markdown or HTML reads are free and rate limited.
 
 ## Verify the installation
 
@@ -39,7 +37,7 @@ Use Context.dev to find Stripe's latest official product announcements and cite 
 ```
 
 ```text
-Use Context.dev to turn this YouTube video into a timestamped transcript and summarize its main arguments: <youtube-url>
+Use Context.dev to find three recent papers on retrieval evaluation. Cite the original publications.
 ```
 
 ```text
@@ -47,18 +45,25 @@ Use Context.dev to extract every pricing plan from https://context.dev/pricing a
 ```
 
 ```text
-Use Context.dev to retrieve the brand profile for linear.app, including its logo, colors, fonts, and social profiles.
+Use Context.dev to check my credit balance and next refill.
 ```
 
-## Included
+## What's included
 
-- The production Context.dev MCP server at `https://mcp.context.dev/mcp`
-- Keyless `web-search` and `web-scrape` before sign-in
-- OAuth 2.1 sign-in with dynamic client registration and PKCE for every other tool
-- An on-demand Gemini CLI skill that routes tasks to the smallest suitable Context.dev tool
-- Live web search, company news, webpage and YouTube scraping, crawling, extraction, parsing, brand, screenshot, monitor, and batch workflows
+The extension connects to `https://mcp.context.dev/mcp` with OAuth discovery and PKCE. Gemini keeps its usual tool confirmation controls.
 
-Some Context.dev operations consume account credits. Gemini CLI keeps its normal confirmation controls for tool calls, and the extension does not mark the remote server as trusted.
+| Tool | Purpose |
+| --- | --- |
+| `search` | Find web sources. Sign in to use the news, scholar, people or companies index. |
+| `scrape` | Read public URLs. Sign in to request a screenshot, highlights, images or JSON extraction. |
+| `enrich` | Look up one supplied work email on request after sign-in. |
+| `usage` | Check the signed-in account's balance or history for free. |
+
+Signed-in calls can use account credits. For site crawls and brand data, the [MCP setup guide](https://docs.context.dev/install-mcp#authentication-and-usage) explains the optional extended profile.
+
+## Upgrading
+
+On `MCP_UPGRADE_REQUIRED`, run `gemini extensions update gemini-cli-context`, reconnect and start a new session. Update any [saved tool filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection). A retired call uses no credits.
 
 ## Local development
 
