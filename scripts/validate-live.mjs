@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createHash, randomBytes } from "node:crypto";
 
-const mcpUrl = "https://mcp.context.dev/mcp";
+const manifest = JSON.parse(
+  await readFile(new URL("../gemini-extension.json", import.meta.url), "utf8"),
+);
+const { url: mcpUrl } = manifest.mcpServers.context;
+assert.equal(mcpUrl, "https://mcp.context.dev/mcp");
 
 const mcpHeaders = {
   accept: "application/json, text/event-stream",
@@ -18,7 +23,7 @@ const initializeResponse = await fetch(mcpUrl, {
     params: {
       protocolVersion: "2025-06-18",
       capabilities: {},
-      clientInfo: { name: "gemini-cli-context-validator", version: "1.0.0" },
+      clientInfo: { name: "gemini-cli-context-validator", version: manifest.version },
     },
   }),
   redirect: "manual",
@@ -40,9 +45,7 @@ assert.equal(toolsResponse.status, 200);
 const toolNames = parseMcpResult(await toolsResponse.text()).tools.map(
   (tool) => tool.name,
 );
-for (const keylessTool of ["web-search", "web-scrape"]) {
-  assert.ok(toolNames.includes(keylessTool), `${keylessTool} is not listed`);
-}
+assert.deepEqual(toolNames.sort(), ["scrape", "search"]);
 
 const challengeResponse = await fetch(mcpUrl, {
   method: "POST",
@@ -51,7 +54,7 @@ const challengeResponse = await fetch(mcpUrl, {
     jsonrpc: "2.0",
     id: 3,
     method: "tools/call",
-    params: { name: "get-brand", arguments: { domain: "context.dev" } },
+    params: { name: "usage", arguments: {} },
   }),
   redirect: "manual",
 });
@@ -69,7 +72,11 @@ assert.equal(resourceMetadata.resource, mcpUrl);
 assert.deepEqual(resourceMetadata.authorization_servers, [
   "https://mcp.context.dev",
 ]);
-assert.deepEqual(resourceMetadata.scopes_supported, ["api.read", "api.write"]);
+const expectedScope = "api.read api.feedback";
+assert.ok(challenge.includes(`scope="${expectedScope}"`));
+for (const scope of expectedScope.split(" ")) {
+  assert.ok(resourceMetadata.scopes_supported.includes(scope));
+}
 
 const authorizationServerUrl = resourceMetadata.authorization_servers[0];
 const authorizationMetadata = await getJson(
@@ -133,7 +140,7 @@ authorizationUrl.search = new URLSearchParams({
   response_type: "code",
   code_challenge: challengeValue,
   code_challenge_method: "S256",
-  scope: "api.read api.write",
+  scope: expectedScope,
   state: randomBytes(24).toString("base64url"),
 }).toString();
 
@@ -153,6 +160,7 @@ assert.equal(
   `${authorizationServerUrl}/oauth/callback`,
 );
 assert.equal(consentUrl.searchParams.get("audience"), mcpUrl);
+assert.equal(consentUrl.searchParams.get("scope"), expectedScope);
 assert.equal(consentUrl.searchParams.get("code_challenge_method"), "S256");
 
 console.log(

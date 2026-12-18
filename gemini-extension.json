@@ -1,12 +1,12 @@
 {
   "name": "gemini-cli-context",
-  "version": "1.0.0",
-  "description": "Give Gemini CLI live web and document context through Context.dev search, news, scraping, crawling, extraction, parsing, brand intelligence, screenshots, monitors, and batches.",
+  "version": "2.0.0",
+  "description": "Find current sources, read pages, extract JSON, look up companies and people, and check credits with Context.dev MCP.",
   "mcpServers": {
     "context": {
       "url": "https://mcp.context.dev/mcp",
       "type": "http",
-      "description": "Live web and document context from Context.dev",
+      "description": "Live web search, page reads and research with Context.dev",
       "authProviderType": "dynamic_discovery"
     }
   }
