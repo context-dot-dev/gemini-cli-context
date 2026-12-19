@@ -1,4 +1,4 @@
-# Context.dev for Gemini CLI
+# [![Context.dev Gemini CLI Extension](docs/assets/context-dev-gemini-cli.png)](https://www.context.dev/)
 
 The official [Context.dev](https://context.dev) extension for [Gemini CLI](https://github.com/google-gemini/gemini-cli). Search the web and read pages without signing in. Sign in to map a site, get cited answers, enrich a professional profile and check usage.
 
